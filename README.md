@@ -1,4 +1,4 @@
-# intel-x86-standard
+# intel-sdm
 
 Use this package when you need instructions that only x86 processors have: CPUID queries, hardware random numbers from RDRAND and RDSEED, and a timestamp read that also tells you which processor it ran on. Start from `CPU.X86.Identification`, `CPU.X86.Random` or `CPU.X86.Timestamp`. For portable primitives such as barriers, spin hints and plain timestamp reads, use `CPU` from swift-cpu, which this package re-exports. On ARM, use swift-arm-standard.
 

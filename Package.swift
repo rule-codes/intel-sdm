@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "intel-x86-standard",
+    name: "intel-sdm",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
