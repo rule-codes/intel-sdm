@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "X86 Standard",
-            targets: ["X86 Standard"]
+            name: "Intel SDM",
+            targets: ["Intel SDM"]
         )
     ],
     dependencies: [
@@ -27,7 +27,7 @@ let package = Package(
             dependencies: []
         ),
         .target(
-            name: "X86 Standard",
+            name: "Intel SDM",
             dependencies: [
                 .target(name: "x86 Shims"),
                 .product(name: "CPU", package: "cpu"),
@@ -35,9 +35,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "X86 Standard Tests",
+            name: "Intel SDM Tests",
             dependencies: [
-                .target(name: "X86 Standard")
+                .target(name: "Intel SDM")
             ]
         ),
     ],

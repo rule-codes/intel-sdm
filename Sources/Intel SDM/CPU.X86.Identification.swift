@@ -15,7 +15,7 @@ extension CPU.X86.Identification {
         var edx: UInt32 = 0
 
         let success = unsafe swift_x86_identification_query_v1(
-            leaf.rawValue,
+            leaf.eax,
             &eax,
             &ebx,
             &ecx,
@@ -39,8 +39,8 @@ extension CPU.X86.Identification {
         var edx: UInt32 = 0
 
         let success = unsafe swift_x86_identification_query_subleaf_v1(
-            leaf.rawValue,
-            subleaf.rawValue,
+            leaf.eax,
+            subleaf.ecx,
             &eax,
             &ebx,
             &ecx,

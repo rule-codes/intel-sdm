@@ -2,7 +2,7 @@ public import Binary
 
 extension CPU.X86.Identification {
 
-    public struct Leaf: Sendable, Hashable, RawRepresentable, Comparable,
+    public struct Subleaf: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
     {
         public var rawValue: UInt32
@@ -24,11 +24,18 @@ extension CPU.X86.Identification {
     }
 }
 
-extension CPU.X86.Identification.Leaf {
+extension CPU.X86.Identification.Subleaf {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 }
 
-extension CPU.X86.Identification.Leaf: Binary.Serializable {}
+extension CPU.X86.Identification.Subleaf: Binary.Serializable {}
+
+extension CPU.X86.Identification.Subleaf {
+
+    /// The subleaf as CPUID takes it, in ECX.
+    @usableFromInline
+    var ecx: UInt32 { rawValue }
+}

@@ -1,9 +1,16 @@
 import Testing
 
-@testable import X86_Standard
+@testable import Intel_SDM
 
-@Suite
-struct CPUTimestampTests {
+enum `CPU.X86.Timestamp Tests` {}
+
+extension `CPU.X86.Timestamp Tests` {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension `CPU.X86.Timestamp Tests`.Test.Unit {
     @Test
     func `serialized read returns non-zero on x86`() {
         let (value, _) = CPU.X86.Timestamp.read.serialized()

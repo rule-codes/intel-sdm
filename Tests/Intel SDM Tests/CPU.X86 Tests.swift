@@ -1,9 +1,16 @@
 import Testing
 
-@testable import X86_Standard
+@testable import Intel_SDM
 
-@Suite
-struct CPUX86NamespaceTests {
+enum `CPU.X86 Tests` {}
+
+extension `CPU.X86 Tests` {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension `CPU.X86 Tests`.Test.Unit {
     @Test
     func `CPU.X86 namespace exists`() {
 

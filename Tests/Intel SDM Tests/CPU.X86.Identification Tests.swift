@@ -1,9 +1,16 @@
 import Testing
 
-@testable import X86_Standard
+@testable import Intel_SDM
 
-@Suite
-struct CPUIdentificationTests {
+enum `CPU.X86.Identification Tests` {}
+
+extension `CPU.X86.Identification Tests` {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension `CPU.X86.Identification Tests`.Test.Unit {
     @Test
     func `query leaf 0 returns vendor string`() {
         #if arch(x86_64) || arch(i386)

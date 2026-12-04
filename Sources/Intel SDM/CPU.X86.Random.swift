@@ -30,8 +30,8 @@ extension CPU.X86.Random {
 
     @usableFromInline
     static let available: (next: Bool, seed: Bool) = (
-        next: CPU.X86.Identification.query(leaf: 1).map { $0.ecx.rawValue & (1 << 30) != 0 } ?? false,
-        seed: CPU.X86.Identification.query(leaf: 7, subleaf: 0).map { $0.ebx.rawValue & (1 << 18) != 0 }
+        next: CPU.X86.Identification.query(leaf: 1).map { $0.ecx.bit(30) } ?? false,
+        seed: CPU.X86.Identification.query(leaf: 7, subleaf: 0).map { $0.ebx.bit(18) }
             ?? false
     )
 }

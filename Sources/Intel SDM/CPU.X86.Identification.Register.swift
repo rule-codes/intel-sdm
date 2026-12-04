@@ -32,3 +32,12 @@ extension CPU.X86.Identification.Register {
 }
 
 extension CPU.X86.Identification.Register: Binary.Serializable {}
+
+extension CPU.X86.Identification.Register {
+
+    /// Whether the bit at `position`, counted from the least significant bit, is set.
+    @usableFromInline
+    func bit(_ position: UInt32) -> Bool {
+        rawValue & (1 << position) != 0
+    }
+}

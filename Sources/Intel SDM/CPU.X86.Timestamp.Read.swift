@@ -23,5 +23,5 @@ extension CPU.X86.Timestamp.Read {
 
     @usableFromInline
     static let available: Bool =
-        CPU.X86.Identification.query(leaf: 0x8000_0001).map { $0.edx.rawValue & (1 << 27) != 0 } ?? false
+        CPU.X86.Identification.query(leaf: 0x8000_0001).map { $0.edx.bit(27) } ?? false
 }
