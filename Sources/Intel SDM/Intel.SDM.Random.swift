@@ -1,11 +1,11 @@
 public import x86_Shims
 
-extension CPU.X86 {
+extension Intel.SDM {
 
     public enum Random {}
 }
 
-extension CPU.X86.Random {
+extension Intel.SDM.Random {
 
     @inline(always)
     public static func next() -> Value? {
@@ -26,12 +26,12 @@ extension CPU.X86.Random {
     }
 }
 
-extension CPU.X86.Random {
+extension Intel.SDM.Random {
 
     @usableFromInline
     static let available: (next: Bool, seed: Bool) = (
-        next: CPU.X86.Identification.query(leaf: 1).map { $0.ecx.bit(30) } ?? false,
-        seed: CPU.X86.Identification.query(leaf: 7, subleaf: 0).map { $0.ebx.bit(18) }
+        next: Intel.SDM.Identification.query(leaf: 1).map { $0.ecx.bit(30) } ?? false,
+        seed: Intel.SDM.Identification.query(leaf: 7, subleaf: 0).map { $0.ebx.bit(18) }
             ?? false
     )
 }

@@ -1,9 +1,9 @@
-extension CPU.X86 {
+extension Intel.SDM {
 
     public enum Timestamp {}
 }
 
-extension CPU.X86.Timestamp {
+extension Intel.SDM.Timestamp {
 
     public static var read: Read { Read() }
 }

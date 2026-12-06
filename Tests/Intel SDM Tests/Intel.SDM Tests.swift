@@ -2,49 +2,49 @@ import Testing
 
 @testable import Intel_SDM
 
-enum `CPU.X86 Tests` {}
+enum `Intel.SDM Tests` {}
 
-extension `CPU.X86 Tests` {
+extension `Intel.SDM Tests` {
     @Suite struct Test {
         @Suite struct Unit {}
     }
 }
 
-extension `CPU.X86 Tests`.Test.Unit {
+extension `Intel.SDM Tests`.Test.Unit {
     @Test
-    func `CPU.X86 namespace exists`() {
+    func `Intel.SDM namespace exists`() {
 
-        typealias X86 = CPU.X86
+        typealias X86 = Intel.SDM
         #expect(true)
     }
 
     @Test
-    func `CPU.X86.Identification namespace exists`() {
-        typealias Identification = CPU.X86.Identification
+    func `Intel.SDM.Identification namespace exists`() {
+        typealias Identification = Intel.SDM.Identification
         #expect(true)
     }
 
     @Test
-    func `CPU.X86.Random namespace exists`() {
-        typealias Random = CPU.X86.Random
+    func `Intel.SDM.Random namespace exists`() {
+        typealias Random = Intel.SDM.Random
         #expect(true)
     }
 
     @Test
-    func `CPU.X86.Timestamp namespace exists`() {
-        typealias Timestamp = CPU.X86.Timestamp
+    func `Intel.SDM.Timestamp namespace exists`() {
+        typealias Timestamp = Intel.SDM.Timestamp
         #expect(true)
     }
 
     @Test
-    func `CPU.X86.Vector reserved namespace exists`() {
-        typealias Vector = CPU.X86.Vector
+    func `Intel.SDM.Vector reserved namespace exists`() {
+        typealias Vector = Intel.SDM.Vector
         #expect(true)
     }
 
     @Test
-    func `CPU.X86.Crypto reserved namespace exists`() {
-        typealias Crypto = CPU.X86.Crypto
+    func `Intel.SDM.Crypto reserved namespace exists`() {
+        typealias Crypto = Intel.SDM.Crypto
         #expect(true)
     }
 

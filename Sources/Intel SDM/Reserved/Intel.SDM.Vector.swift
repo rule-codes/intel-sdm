@@ -1,4 +1,4 @@
-extension CPU.X86 {
+extension Intel.SDM {
 
     public enum Vector {}
 }

@@ -1,6 +1,6 @@
 public import Binary
 
-extension CPU.X86.Identification {
+extension Intel.SDM.Identification {
 
     public struct Register: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
@@ -24,16 +24,16 @@ extension CPU.X86.Identification {
     }
 }
 
-extension CPU.X86.Identification.Register {
+extension Intel.SDM.Identification.Register {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 }
 
-extension CPU.X86.Identification.Register: Binary.Serializable {}
+extension Intel.SDM.Identification.Register: Binary.Serializable {}
 
-extension CPU.X86.Identification.Register {
+extension Intel.SDM.Identification.Register {
 
     /// Whether the bit at `position`, counted from the least significant bit, is set.
     @usableFromInline

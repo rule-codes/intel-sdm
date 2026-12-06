@@ -1,6 +1,6 @@
 public import Binary
 
-extension CPU.X86.Random {
+extension Intel.SDM.Random {
 
     public struct Value: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt64
@@ -22,4 +22,4 @@ extension CPU.X86.Random {
     }
 }
 
-extension CPU.X86.Random.Value: Binary.Serializable {}
+extension Intel.SDM.Random.Value: Binary.Serializable {}

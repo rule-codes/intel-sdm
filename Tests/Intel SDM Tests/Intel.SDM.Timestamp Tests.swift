@@ -2,18 +2,18 @@ import Testing
 
 @testable import Intel_SDM
 
-enum `CPU.X86.Timestamp Tests` {}
+enum `Intel.SDM.Timestamp Tests` {}
 
-extension `CPU.X86.Timestamp Tests` {
+extension `Intel.SDM.Timestamp Tests` {
     @Suite struct Test {
         @Suite struct Unit {}
     }
 }
 
-extension `CPU.X86.Timestamp Tests`.Test.Unit {
+extension `Intel.SDM.Timestamp Tests`.Test.Unit {
     @Test
     func `serialized read returns non-zero on x86`() {
-        let (value, _) = CPU.X86.Timestamp.read.serialized()
+        let (value, _) = Intel.SDM.Timestamp.read.serialized()
 
         #if arch(x86_64) || arch(i386)
             #expect(value.rawValue > 0, "RDTSCP should return non-zero on x86")
@@ -25,8 +25,8 @@ extension `CPU.X86.Timestamp Tests`.Test.Unit {
     @Test
     func `serialized read values increase`() {
         #if arch(x86_64) || arch(i386)
-            let (v1, _) = CPU.X86.Timestamp.read.serialized()
-            let (v2, _) = CPU.X86.Timestamp.read.serialized()
+            let (v1, _) = Intel.SDM.Timestamp.read.serialized()
+            let (v2, _) = Intel.SDM.Timestamp.read.serialized()
 
             #expect(v2.rawValue >= v1.rawValue, "Timestamp should not decrease between reads")
         #else
@@ -36,7 +36,7 @@ extension `CPU.X86.Timestamp Tests`.Test.Unit {
 
     @Test
     func `serialized read returns processor ID`() {
-        let (value, processorID) = CPU.X86.Timestamp.read.serialized()
+        let (value, processorID) = Intel.SDM.Timestamp.read.serialized()
 
         #if arch(x86_64) || arch(i386)
             #expect(value.rawValue > 0, "RDTSCP should return non-zero")
@@ -51,7 +51,7 @@ extension `CPU.X86.Timestamp Tests`.Test.Unit {
     @Test
     func `accessor pattern works`() {
 
-        let read = CPU.X86.Timestamp.read
+        let read = Intel.SDM.Timestamp.read
         let _ = read.serialized()
     }
 }

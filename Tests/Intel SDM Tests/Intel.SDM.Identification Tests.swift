@@ -2,19 +2,19 @@ import Testing
 
 @testable import Intel_SDM
 
-enum `CPU.X86.Identification Tests` {}
+enum `Intel.SDM.Identification Tests` {}
 
-extension `CPU.X86.Identification Tests` {
+extension `Intel.SDM.Identification Tests` {
     @Suite struct Test {
         @Suite struct Unit {}
     }
 }
 
-extension `CPU.X86.Identification Tests`.Test.Unit {
+extension `Intel.SDM.Identification Tests`.Test.Unit {
     @Test
     func `query leaf 0 returns vendor string`() {
         #if arch(x86_64) || arch(i386)
-            guard let result = CPU.X86.Identification.query(leaf: 0) else {
+            guard let result = Intel.SDM.Identification.query(leaf: 0) else {
                 Issue.record("CPUID leaf 0 failed on x86")
                 return
             }
@@ -32,7 +32,7 @@ extension `CPU.X86.Identification Tests`.Test.Unit {
             #expect(!vendor.isEmpty, "Vendor string should not be empty")
         #else
 
-            let result = CPU.X86.Identification.query(leaf: 0)
+            let result = Intel.SDM.Identification.query(leaf: 0)
             #expect(result == nil, "CPUID should return nil on non-x86")
         #endif
     }
@@ -40,7 +40,7 @@ extension `CPU.X86.Identification Tests`.Test.Unit {
     @Test
     func `query leaf 1 returns feature flags`() {
         #if arch(x86_64) || arch(i386)
-            guard let result = CPU.X86.Identification.query(leaf: 1) else {
+            guard let result = Intel.SDM.Identification.query(leaf: 1) else {
                 Issue.record("CPUID leaf 1 failed on x86")
                 return
             }
@@ -48,7 +48,7 @@ extension `CPU.X86.Identification Tests`.Test.Unit {
             let hasFPU = (result.edx.rawValue & 1) != 0
             #expect(hasFPU, "FPU bit should be set")
         #else
-            let result = CPU.X86.Identification.query(leaf: 1)
+            let result = Intel.SDM.Identification.query(leaf: 1)
             #expect(result == nil)
         #endif
     }
@@ -57,17 +57,17 @@ extension `CPU.X86.Identification Tests`.Test.Unit {
     func `query with subleaf works`() {
         #if arch(x86_64) || arch(i386)
 
-            guard let leaf0 = CPU.X86.Identification.query(leaf: 0) else {
+            guard let leaf0 = Intel.SDM.Identification.query(leaf: 0) else {
                 Issue.record("CPUID leaf 0 failed")
                 return
             }
 
             if leaf0.eax >= 0x0B {
-                let result = CPU.X86.Identification.query(leaf: 0x0B, subleaf: 0)
+                let result = Intel.SDM.Identification.query(leaf: 0x0B, subleaf: 0)
                 #expect(result != nil, "Subleaf query should succeed when leaf is supported")
             }
         #else
-            let result = CPU.X86.Identification.query(leaf: 0x0B, subleaf: 0)
+            let result = Intel.SDM.Identification.query(leaf: 0x0B, subleaf: 0)
             #expect(result == nil)
         #endif
     }
@@ -75,15 +75,15 @@ extension `CPU.X86.Identification Tests`.Test.Unit {
     @Test
     func `query leaf above the maximum returns nil`() {
         #if arch(x86_64) || arch(i386)
-            guard let leaf0 = CPU.X86.Identification.query(leaf: 0) else {
+            guard let leaf0 = Intel.SDM.Identification.query(leaf: 0) else {
                 Issue.record("CPUID leaf 0 failed")
                 return
             }
-            let above = CPU.X86.Identification.Leaf(leaf0.eax.rawValue + 1)
-            #expect(CPU.X86.Identification.query(leaf: above) == nil)
-            #expect(CPU.X86.Identification.query(leaf: above, subleaf: 0) == nil)
+            let above = Intel.SDM.Identification.Leaf(leaf0.eax.rawValue + 1)
+            #expect(Intel.SDM.Identification.query(leaf: above) == nil)
+            #expect(Intel.SDM.Identification.query(leaf: above, subleaf: 0) == nil)
         #else
-            #expect(CPU.X86.Identification.query(leaf: 0x7FFF_FFFF) == nil)
+            #expect(Intel.SDM.Identification.query(leaf: 0x7FFF_FFFF) == nil)
         #endif
     }
 }

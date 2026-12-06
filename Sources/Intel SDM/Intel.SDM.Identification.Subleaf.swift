@@ -1,6 +1,6 @@
 public import Binary
 
-extension CPU.X86.Identification {
+extension Intel.SDM.Identification {
 
     public struct Subleaf: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
@@ -24,16 +24,16 @@ extension CPU.X86.Identification {
     }
 }
 
-extension CPU.X86.Identification.Subleaf {
+extension Intel.SDM.Identification.Subleaf {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 }
 
-extension CPU.X86.Identification.Subleaf: Binary.Serializable {}
+extension Intel.SDM.Identification.Subleaf: Binary.Serializable {}
 
-extension CPU.X86.Identification.Subleaf {
+extension Intel.SDM.Identification.Subleaf {
 
     /// The subleaf as CPUID takes it, in ECX.
     @usableFromInline

@@ -1,6 +1,6 @@
 public import x86_Shims
 
-extension CPU.X86.Timestamp {
+extension Intel.SDM.Timestamp {
 
     public struct Read: Sendable {
         @usableFromInline
@@ -8,10 +8,10 @@ extension CPU.X86.Timestamp {
     }
 }
 
-extension CPU.X86.Timestamp.Read {
+extension Intel.SDM.Timestamp.Read {
 
     @inline(always)
-    public func serialized() -> (value: CPU.Timestamp, processor: CPU.X86.Processor.ID) {
+    public func serialized() -> (value: CPU.Timestamp, processor: Intel.SDM.Processor.ID) {
         guard Self.available else { return (.init(0), .init(0)) }
         var processorID: UInt32 = 0
         let timestamp = unsafe swift_x86_timestamp_serialized_v1(&processorID)
@@ -19,9 +19,9 @@ extension CPU.X86.Timestamp.Read {
     }
 }
 
-extension CPU.X86.Timestamp.Read {
+extension Intel.SDM.Timestamp.Read {
 
     @usableFromInline
     static let available: Bool =
-        CPU.X86.Identification.query(leaf: 0x8000_0001).map { $0.edx.bit(27) } ?? false
+        Intel.SDM.Identification.query(leaf: 0x8000_0001).map { $0.edx.bit(27) } ?? false
 }

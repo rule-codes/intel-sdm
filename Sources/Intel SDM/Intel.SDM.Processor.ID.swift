@@ -1,6 +1,6 @@
 public import Binary
 
-extension CPU.X86.Processor {
+extension Intel.SDM.Processor {
 
     public struct ID: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt32
@@ -22,4 +22,4 @@ extension CPU.X86.Processor {
     }
 }
 
-extension CPU.X86.Processor.ID: Binary.Serializable {}
+extension Intel.SDM.Processor.ID: Binary.Serializable {}

@@ -1,4 +1,4 @@
-extension CPU.X86.Identification {
+extension Intel.SDM.Identification {
 
     public struct Result: Sendable, Equatable {
 

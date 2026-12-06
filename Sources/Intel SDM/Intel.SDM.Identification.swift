@@ -1,11 +1,11 @@
 public import x86_Shims
 
-extension CPU.X86 {
+extension Intel.SDM {
 
     public enum Identification {}
 }
 
-extension CPU.X86.Identification {
+extension Intel.SDM.Identification {
 
     @inline(always)
     public static func query(leaf: Leaf) -> Result? {
