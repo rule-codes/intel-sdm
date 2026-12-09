@@ -1,6 +1,6 @@
 # intel-sdm
 
-Use this package when you need instructions that only x86 processors have: CPUID queries, hardware random numbers from RDRAND and RDSEED, and a timestamp read that also tells you which processor it ran on. Start from `Intel.SDM.Identification`, `Intel.SDM.Random` or `Intel.SDM.Timestamp`. For portable primitives such as barriers, spin hints and plain timestamp reads, use `CPU` from swift-cpu, which this package re-exports. On ARM, use swift-arm-standard.
+Use this package when you need instructions that only x86 processors have: CPUID queries, hardware random numbers from RDRAND and RDSEED, and a timestamp read that also tells you which processor it ran on. Start from `Intel.SDM.Identification`, `Intel.SDM.Random` or `Intel.SDM.Timestamp`. For portable primitives such as barriers, spin hints and plain timestamp reads, use `CPU` from cpu, which this package re-exports. On ARM, use arm.
 
 ## Laws
 
