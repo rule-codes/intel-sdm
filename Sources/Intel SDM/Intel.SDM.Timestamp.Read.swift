@@ -2,7 +2,7 @@ public import x86_Shims
 
 extension Intel.SDM.Timestamp {
 
-    public struct Read: Sendable {
+    @frozen public struct Read: Sendable {
         @usableFromInline
         internal init() {}
     }

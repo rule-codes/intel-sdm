@@ -1,4 +1,4 @@
 extension Intel.SDM {
 
-    public enum Crypto {}
+    @frozen public enum Crypto {}
 }

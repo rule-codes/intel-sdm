@@ -2,6 +2,7 @@ public import Binary
 
 extension Intel.SDM.Identification {
 
+    @frozen
     public struct Register: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
     {
@@ -35,7 +36,6 @@ extension Intel.SDM.Identification.Register: Binary.Serializable {}
 
 extension Intel.SDM.Identification.Register {
 
-    /// Whether the bit at `position`, counted from the least significant bit, is set.
     @usableFromInline
     func bit(_ position: UInt32) -> Bool {
         rawValue & (1 << position) != 0

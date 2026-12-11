@@ -1,6 +1,6 @@
 extension Intel.SDM {
 
-    public enum Timestamp {}
+    @frozen public enum Timestamp {}
 }
 
 extension Intel.SDM.Timestamp {

@@ -2,7 +2,7 @@ public import x86_Shims
 
 extension Intel.SDM {
 
-    public enum Identification {}
+    @frozen public enum Identification {}
 }
 
 extension Intel.SDM.Identification {

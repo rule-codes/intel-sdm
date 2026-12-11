@@ -2,7 +2,7 @@ public import Binary
 
 extension Intel.SDM.Random {
 
-    public struct Value: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
+    @frozen public struct Value: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt64
 
         @inlinable

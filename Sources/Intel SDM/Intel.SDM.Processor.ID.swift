@@ -2,7 +2,7 @@ public import Binary
 
 extension Intel.SDM.Processor {
 
-    public struct ID: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
+    @frozen public struct ID: Sendable, Hashable, RawRepresentable, ExpressibleByIntegerLiteral {
         public var rawValue: UInt32
 
         @inlinable

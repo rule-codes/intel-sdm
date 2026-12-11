@@ -2,7 +2,7 @@ public import x86_Shims
 
 extension Intel.SDM {
 
-    public enum Random {}
+    @frozen public enum Random {}
 }
 
 extension Intel.SDM.Random {

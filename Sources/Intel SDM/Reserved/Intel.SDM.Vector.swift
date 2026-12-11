@@ -1,4 +1,4 @@
 extension Intel.SDM {
 
-    public enum Vector {}
+    @frozen public enum Vector {}
 }

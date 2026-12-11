@@ -1,6 +1,6 @@
 extension Intel.SDM.Identification {
 
-    public struct Result: Sendable, Equatable {
+    @frozen public struct Result: Sendable, Equatable {
 
         public let eax: Register
 

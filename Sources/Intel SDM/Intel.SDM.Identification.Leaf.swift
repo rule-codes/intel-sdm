@@ -2,6 +2,7 @@ public import Binary
 
 extension Intel.SDM.Identification {
 
+    @frozen
     public struct Leaf: Sendable, Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
     {
@@ -35,7 +36,6 @@ extension Intel.SDM.Identification.Leaf: Binary.Serializable {}
 
 extension Intel.SDM.Identification.Leaf {
 
-    /// The leaf as CPUID takes it, in EAX.
     @usableFromInline
     var eax: UInt32 { rawValue }
 }
