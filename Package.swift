@@ -18,6 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/intel", branch: "main"),
         .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
     ],
@@ -30,6 +31,7 @@ let package = Package(
             name: "Intel SDM",
             dependencies: [
                 .target(name: "x86 Shims"),
+                .product(name: "Intel", package: "intel"),
                 .product(name: "CPU", package: "cpu"),
                 .product(name: "Binary", package: "binary"),
             ]

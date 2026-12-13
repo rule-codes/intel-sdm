@@ -1,1 +1,0 @@
-@frozen public enum Intel {}
