@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/cpu", branch: "main", traits: ["BinarySerializer"]),
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
     ],
     targets: [
