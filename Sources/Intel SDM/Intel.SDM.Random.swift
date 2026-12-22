@@ -13,7 +13,7 @@ extension Intel.SDM.Random {
         var value: UInt64 = 0
         let success = unsafe swift_x86_random_next_v1(&value)
         guard success else { return nil }
-        return .init(value)
+        return .init(rawValue: value)
     }
 
     @inline(always)
@@ -22,7 +22,7 @@ extension Intel.SDM.Random {
         var value: UInt64 = 0
         let success = unsafe swift_x86_random_seed_v1(&value)
         guard success else { return nil }
-        return .init(value)
+        return .init(rawValue: value)
     }
 }
 
@@ -30,8 +30,7 @@ extension Intel.SDM.Random {
 
     @usableFromInline
     static let available: (next: Bool, seed: Bool) = (
-        next: Intel.SDM.Identification.query(leaf: 1).map { $0.ecx.bit(30) } ?? false,
-        seed: Intel.SDM.Identification.query(leaf: 7, subleaf: 0).map { $0.ebx.bit(18) }
-            ?? false
+        next: Intel.SDM.Identification.query(leaf: 1)?.ecx.bit(30) == true,
+        seed: Intel.SDM.Identification.query(leaf: 7, subleaf: 0)?.ebx.bit(18) == true
     )
 }

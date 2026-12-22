@@ -79,11 +79,23 @@ extension `Intel.SDM.Identification Tests`.Test.Unit {
                 Issue.record("CPUID leaf 0 failed")
                 return
             }
-            let above = Intel.SDM.Identification.Leaf(leaf0.eax.rawValue + 1)
+            let above = Intel.SDM.Identification.Leaf(rawValue: leaf0.eax.rawValue + 1)
             #expect(Intel.SDM.Identification.query(leaf: above) == nil)
             #expect(Intel.SDM.Identification.query(leaf: above, subleaf: 0) == nil)
         #else
             #expect(Intel.SDM.Identification.query(leaf: 0x7FFF_FFFF) == nil)
+        #endif
+    }
+
+    @Test(arguments: [0, 1] as [UInt32])
+    func `leaf 0x0B gives back the subleaf it was asked for`(number: UInt32) throws {
+        let subleaf = Intel.SDM.Identification.Subleaf(rawValue: number)
+        let result = Intel.SDM.Identification.query(leaf: 0x0B, subleaf: subleaf)
+        #if arch(x86_64) || arch(i386)
+            guard try #require(Intel.SDM.Identification.query(leaf: 0)).eax >= 0x0B else { return }
+            #expect(try #require(result).ecx.rawValue & 0xFF == number)
+        #else
+            #expect(result == nil)
         #endif
     }
 }

@@ -24,10 +24,10 @@ extension Intel.SDM.Identification {
 
         guard success else { return nil }
         return Result(
-            eax: .init(eax),
-            ebx: .init(ebx),
-            ecx: .init(ecx),
-            edx: .init(edx)
+            eax: .init(rawValue: eax),
+            ebx: .init(rawValue: ebx),
+            ecx: .init(rawValue: ecx),
+            edx: .init(rawValue: edx)
         )
     }
 
@@ -49,10 +49,10 @@ extension Intel.SDM.Identification {
 
         guard success else { return nil }
         return Result(
-            eax: .init(eax),
-            ebx: .init(ebx),
-            ecx: .init(ecx),
-            edx: .init(edx)
+            eax: .init(rawValue: eax),
+            ebx: .init(rawValue: ebx),
+            ecx: .init(rawValue: ecx),
+            edx: .init(rawValue: edx)
         )
     }
 }

@@ -3,18 +3,13 @@ public import Binary
 extension Intel.SDM.Identification {
 
     @frozen
-    public struct Register: Sendable, Hashable, RawRepresentable, Comparable,
+    public struct Register: Hashable, RawRepresentable, Comparable,
         ExpressibleByIntegerLiteral
     {
         public var rawValue: UInt32
 
         @inlinable
         public init(rawValue: UInt32) {
-            self.rawValue = rawValue
-        }
-
-        @inlinable
-        public init(_ rawValue: UInt32) {
             self.rawValue = rawValue
         }
 

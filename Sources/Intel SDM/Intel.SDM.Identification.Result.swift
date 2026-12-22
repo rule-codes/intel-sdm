@@ -1,6 +1,6 @@
 extension Intel.SDM.Identification {
 
-    @frozen public struct Result: Sendable, Equatable {
+    @frozen public struct Result: Equatable {
 
         public let eax: Register
 
@@ -18,3 +18,5 @@ extension Intel.SDM.Identification {
         }
     }
 }
+
+extension Intel.SDM.Identification.Result: Swift.Hashable {}

@@ -44,7 +44,7 @@ extension `Intel.SDM.Timestamp Tests`.Test.Unit {
             _ = processorID
         #else
             #expect(value == 0)
-            #expect(processorID == 0)
+            #expect(processorID.rawValue == 0)
         #endif
     }
 
