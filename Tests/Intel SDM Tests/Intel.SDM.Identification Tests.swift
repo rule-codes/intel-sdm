@@ -88,12 +88,14 @@ extension `Intel.SDM.Identification Tests`.Test.Unit {
     }
 
     @Test(arguments: [0, 1] as [UInt32])
-    func `leaf 0x0B gives back the subleaf it was asked for`(number: UInt32) throws {
+    func `leaf 0x0B gives back the subleaf it was asked for, where the processor has it`(number: UInt32) throws {
         let subleaf = Intel.SDM.Identification.Subleaf(rawValue: number)
         let result = Intel.SDM.Identification.query(leaf: 0x0B, subleaf: subleaf)
         #if arch(x86_64) || arch(i386)
             guard try #require(Intel.SDM.Identification.query(leaf: 0)).eax >= 0x0B else { return }
-            #expect(try #require(result).ecx.rawValue & 0xFF == number)
+            let level = try #require(result)
+            guard level.ebx.rawValue & 0xFFFF != 0 else { return }
+            #expect(level.ecx.rawValue & 0xFF == number)
         #else
             #expect(result == nil)
         #endif
