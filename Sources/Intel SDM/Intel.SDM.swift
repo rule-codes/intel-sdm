@@ -1,3 +1,3 @@
 extension Intel {
-    @frozen public enum SDM {}
+    public enum SDM {}
 }

@@ -1,4 +1,4 @@
 extension Intel.SDM {
 
-    @frozen public enum Processor {}
+    public enum Processor {}
 }
