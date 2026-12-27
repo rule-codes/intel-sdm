@@ -12,7 +12,12 @@ extension Intel.SDM.Timestamp.Read {
 
     @inline(always)
     public func serialized() -> (value: CPU.Timestamp, processor: Intel.SDM.Processor.ID) {
-        guard Self.available else { return (.init(0), .init(rawValue: 0)) }
+        serialized(isAvailable: Self.available)
+    }
+
+    @inlinable
+    internal func serialized(isAvailable: Bool) -> (value: CPU.Timestamp, processor: Intel.SDM.Processor.ID) {
+        guard isAvailable else { return (.init(0), .init(rawValue: 0)) }
         var processorID: UInt32 = 0
         let timestamp = unsafe swift_x86_timestamp_serialized_v1(&processorID)
         return (.init(timestamp), .init(rawValue: processorID))

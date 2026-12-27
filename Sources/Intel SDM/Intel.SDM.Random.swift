@@ -9,24 +9,22 @@ extension Intel.SDM.Random {
 
     @inline(always)
     public static func next() -> Value? {
-        guard available.next else { return nil }
-        var value: UInt64 = 0
-        let success = unsafe swift_x86_random_next_v1(&value)
-        guard success else { return nil }
-        return .init(rawValue: value)
+        draw(isAvailable: available.next) { unsafe swift_x86_random_next_v1(&$0) }.map(Value.init(rawValue:))
     }
 
     @inline(always)
     public static func seed() -> Seed? {
-        guard available.seed else { return nil }
-        var value: UInt64 = 0
-        let success = unsafe swift_x86_random_seed_v1(&value)
-        guard success else { return nil }
-        return .init(rawValue: value)
+        draw(isAvailable: available.seed) { unsafe swift_x86_random_seed_v1(&$0) }.map(Seed.init(rawValue:))
     }
 }
 
 extension Intel.SDM.Random {
+
+    @inlinable
+    internal static func draw(isAvailable: Bool, _ step: (inout UInt64) -> Bool) -> UInt64? {
+        var value: UInt64 = 0
+        return isAvailable && step(&value) ? value : nil
+    }
 
     @usableFromInline
     static let available: (next: Bool, seed: Bool) = (

@@ -21,43 +21,6 @@
     #define SWIFT_X86_TARGET(feat)
 #endif
 
-bool swift_x86_identification_query_v1(
-    unsigned int leaf,
-    unsigned int* eax,
-    unsigned int* ebx,
-    unsigned int* ecx,
-    unsigned int* edx
-) {
-#if SWIFT_X86
-    #if defined(SWIFT_MSVC)
-        int regs[4];
-        __cpuid(regs, (int)(leaf & 0x80000000u));
-        if ((unsigned int)regs[0] < leaf) {
-            *eax = 0;
-            *ebx = 0;
-            *ecx = 0;
-            *edx = 0;
-            return false;
-        }
-        __cpuid(regs, (int)leaf);
-        *eax = (unsigned int)regs[0];
-        *ebx = (unsigned int)regs[1];
-        *ecx = (unsigned int)regs[2];
-        *edx = (unsigned int)regs[3];
-        return true;
-    #else
-        return __get_cpuid(leaf, eax, ebx, ecx, edx) != 0;
-    #endif
-#else
-    (void)leaf;
-    *eax = 0;
-    *ebx = 0;
-    *ecx = 0;
-    *edx = 0;
-    return false;
-#endif
-}
-
 bool swift_x86_identification_query_subleaf_v1(
     unsigned int leaf,
     unsigned int subleaf,

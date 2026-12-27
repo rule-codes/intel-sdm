@@ -1,0 +1,30 @@
+[
+  {
+    "place": "Sources/Intel SDM/Intel.SDM.Identification.swift query unseen",
+    "digest": "e28be61848b0fad6-2089e651b2df2105",
+    "claim": "safe",
+    "reason": "The C function takes every leaf and subleaf: it asks CPUID for the highest leaf first and gives false above it, and on another processor it only writes zeros. The four pointers are to the local variables eax, ebx, ecx and edx, which live through the call.",
+    "writer": 10013
+  },
+  {
+    "place": "Sources/Intel SDM/Intel.SDM.Random.swift next unseen",
+    "digest": "076750fbd00794a2-94eb2a0b37b69c71",
+    "claim": "safe",
+    "reason": "RDRAND faults only on a processor without it. `draw` calls this closure only after `isAvailable &&`, and `next` hands it `available.next`, which is the CPUID bit of RDRAND. The pointer is to the local variable `value` of `draw`.",
+    "writer": 10013
+  },
+  {
+    "place": "Sources/Intel SDM/Intel.SDM.Random.swift seed unseen",
+    "digest": "3afdb9bc27b8e1a6-e22dcc49d2175f3b",
+    "claim": "safe",
+    "reason": "RDSEED faults only on a processor without it. `draw` calls this closure only after `isAvailable &&`, and `seed` hands it `available.seed`, which is the CPUID bit of RDSEED. The pointer is to the local variable `value` of `draw`.",
+    "writer": 10013
+  },
+  {
+    "place": "Sources/Intel SDM/Intel.SDM.Timestamp.Read.swift serialized unseen",
+    "digest": "72c839e1a841bcbb-1f779ef1228746ab",
+    "claim": "safe",
+    "reason": "RDTSCP faults only on a processor without it. `guard isAvailable` stands before the call, and the one caller, `serialized()`, hands it `Self.available`, which is the CPUID bit of RDTSCP. The pointer is to the local variable `processorID`.",
+    "writer": 10013
+  }
+]

@@ -12,6 +12,12 @@ extension `Intel.SDM.Identification Tests` {
 
 extension `Intel.SDM.Identification Tests`.Test.Unit {
     @Test
+    func `registers are ordered as the numbers they hold`() {
+        let registers = [0x8000_0000, 1, 0] as [Intel.SDM.Identification.Register]
+        #expect(registers.sorted() == [0, 1, 0x8000_0000])
+    }
+
+    @Test
     func `query leaf 0 returns vendor string`() {
         #if arch(x86_64) || arch(i386)
             guard let result = Intel.SDM.Identification.query(leaf: 0) else {

@@ -12,6 +12,17 @@ extension `Intel.SDM.Random Tests` {
 
 extension `Intel.SDM.Random Tests`.Test.Unit {
     @Test
+    func `a number is given only where the instruction exists and says it succeeded`() {
+        func step(_ value: inout UInt64) -> Bool {
+            value = 7
+            return true
+        }
+        #expect(Intel.SDM.Random.draw(isAvailable: true, step) == 7)
+        #expect(Intel.SDM.Random.draw(isAvailable: false, step) == nil)
+        #expect(Intel.SDM.Random.draw(isAvailable: true) { _ in false } == nil)
+    }
+
+    @Test
     func `next returns random value on supported hardware`() {
         #if arch(x86_64) || arch(i386)
 

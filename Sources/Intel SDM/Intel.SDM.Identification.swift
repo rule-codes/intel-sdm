@@ -9,26 +9,7 @@ extension Intel.SDM.Identification {
 
     @inline(always)
     public static func query(leaf: Leaf) -> Result? {
-        var eax: UInt32 = 0
-        var ebx: UInt32 = 0
-        var ecx: UInt32 = 0
-        var edx: UInt32 = 0
-
-        let success = unsafe swift_x86_identification_query_v1(
-            leaf.eax,
-            &eax,
-            &ebx,
-            &ecx,
-            &edx
-        )
-
-        guard success else { return nil }
-        return Result(
-            eax: .init(rawValue: eax),
-            ebx: .init(rawValue: ebx),
-            ecx: .init(rawValue: ecx),
-            edx: .init(rawValue: edx)
-        )
+        query(leaf: leaf, subleaf: 0)
     }
 
     @inline(always)

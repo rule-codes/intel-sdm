@@ -12,6 +12,13 @@ extension `Intel.SDM.Timestamp Tests` {
 
 extension `Intel.SDM.Timestamp Tests`.Test.Unit {
     @Test
+    func `serialized read is zero where the processor lacks the instruction`() {
+        let (value, processor) = Intel.SDM.Timestamp.read.serialized(isAvailable: false)
+        #expect(value == 0)
+        #expect(processor.rawValue == 0)
+    }
+
+    @Test
     func `serialized read returns non-zero on x86`() {
         let (value, _) = Intel.SDM.Timestamp.read.serialized()
 

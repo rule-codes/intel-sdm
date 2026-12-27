@@ -7,14 +7,6 @@
 extern "C" {
 #endif
 
-bool swift_x86_identification_query_v1(
-    unsigned int leaf,
-    unsigned int* eax,
-    unsigned int* ebx,
-    unsigned int* ecx,
-    unsigned int* edx
-);
-
 bool swift_x86_identification_query_subleaf_v1(
     unsigned int leaf,
     unsigned int subleaf,
